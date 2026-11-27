@@ -120,3 +120,119 @@ systemctl status apache2 --no-pager
 systemctl status mariadb --no-pager
 echo "IP Server:"
 ip -4 addr show | grep inet
+<?php $currentPage = basename($_SERVER['PHP_SELF']); ?>
+<aside class="lg:col-span-3 space-y-5">
+
+    <!-- Menu File Explorer -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-2">
+                <i class="fa-solid fa-code text-blue-600"></i> File Explorer Toko
+            </span>
+            <span class="text-[11px] font-semibold bg-slate-200 text-slate-600 px-2 py-0.5 rounded">PHP Modular</span>
+        </div>
+        <nav class="p-2 space-y-1 text-sm">
+            <a href="index.php" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition <?php echo $currentPage == 'index.php' ? 'font-semibold bg-blue-50 text-blue-700 border-l-4 border-blue-600' : 'font-medium text-slate-600 hover:bg-slate-50'; ?>">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-php text-blue-600 text-base"></i> index.php</span>
+                <span class="text-xs <?php echo $currentPage == 'index.php' ? 'text-blue-500' : 'text-slate-400'; ?>">Katalog</span>
+            </a>
+            <a href="home.php" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition <?php echo $currentPage == 'home.php' ? 'font-semibold bg-blue-50 text-blue-700 border-l-4 border-blue-600' : 'font-medium text-slate-600 hover:bg-slate-50'; ?>">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-php text-indigo-500 text-base"></i> home.php</span>
+                <span class="text-xs <?php echo $currentPage == 'home.php' ? 'text-blue-500' : 'text-slate-400'; ?>">Beranda</span>
+            </a>
+            <a href="kontak.php" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition <?php echo $currentPage == 'kontak.php' ? 'font-semibold bg-blue-50 text-blue-700 border-l-4 border-blue-600' : 'font-medium text-slate-600 hover:bg-slate-50'; ?>">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-php text-emerald-600 text-base"></i> kontak.php</span>
+                <span class="text-xs <?php echo $currentPage == 'kontak.php' ? 'text-blue-500' : 'text-slate-400'; ?>">Lokasi/WA</span>
+            </a>
+            <a href="garansi.php" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition <?php echo $currentPage == 'garansi.php' ? 'font-semibold bg-blue-50 text-blue-700 border-l-4 border-blue-600' : 'font-medium text-slate-600 hover:bg-slate-50'; ?>">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-php text-amber-600 text-base"></i> garansi.php</span>
+                <span class="text-xs <?php echo $currentPage == 'garansi.php' ? 'text-blue-500' : 'text-slate-400'; ?>">Ketentuan</span>
+            </a>
+            <a href="images.css" target="_blank" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-slate-50 transition">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-css3-alt text-sky-500 text-base"></i> images.css</span>
+                <span class="text-xs text-slate-400">Lihat CSS</span>
+            </a>
+        </nav>
+    </div>
+
+    <?php if ($currentPage == 'index.php'): ?>
+    <!-- Filter Spesifikasi (Khusus Halaman Katalog) -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-sliders text-blue-600"></i> Filter Spesifikasi
+            </h2>
+            <button onclick="resetFilters()" class="text-xs font-semibold text-blue-600 hover:underline">Reset</button>
+        </div>
+
+        <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Merk Laptop</label>
+            <select id="brandFilter" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:border-blue-500 outline-none">
+                <option value="ALL">Semua Merk</option>
+                <option value="ASUS">ASUS</option>
+                <option value="Lenovo">Lenovo</option>
+                <option value="Acer">Acer</option>
+                <option value="HP">HP</option>
+                <option value="Apple">Apple MacBook</option>
+                <option value="MSI">MSI</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kategori Penggunaan</label>
+            <select id="categoryFilter" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:border-blue-500 outline-none">
+                <option value="ALL">Semua Kategori</option>
+                <option value="Gaming">Gaming & Rendering</option>
+                <option value="Ultrabook">Ultrabook / Bisnis</option>
+                <option value="Pelajar">Pelajar & Kantor</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Kondisi Unit</label>
+            <div class="space-y-2 text-sm">
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="conditionFilter" value="ALL" checked onchange="applyFilters()" class="text-blue-600">
+                    <span>Semua Kondisi</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="conditionFilter" value="Baru" onchange="applyFilters()" class="text-blue-600">
+                    <span class="bg-emerald-100 text-emerald-700 text-xs font-semibold px-2 py-0.5 rounded">Baru</span>
+                    <span class="text-xs text-slate-600">BNIB Box Segel</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="conditionFilter" value="Bekas" onchange="applyFilters()" class="text-blue-600">
+                    <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded">Bekas</span>
+                    <span class="text-xs text-slate-600">Second Mulus</span>
+                </label>
+            </div>
+        </div>
+
+        <div>
+            <div class="flex justify-between items-center mb-1">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Maksimal Harga</label>
+                <span id="priceLabel" class="text-xs font-bold text-blue-600">Rp 25 Juta</span>
+            </div>
+            <input type="range" id="priceRange" min="3000000" max="25000000" step="500000" value="25000000" oninput="updatePriceLabel()" class="w-full accent-blue-600 cursor-pointer">
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                <span>Rp 3 Juta</span>
+                <span>Rp 25 Juta</span>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
+
+    <!-- Info Jam Buka -->
+    <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-md space-y-2.5">
+        <div class="flex items-center gap-2 font-bold text-sm text-blue-400">
+            <i class="fa-solid fa-store"></i> J-COMP Karangampel
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+            Melayani Jual-Beli, Tukar Tambah, Servis Laptop & Sparepart di Indramayu.
+        </p>
+        <div class="pt-2 border-t border-slate-800 text-xs flex justify-between">
+            <span class="text-slate-400">Jam Buka:</span>
+            <span class="font-semibold text-emerald-400">09.00 - 17.00 WIB</span>
+        </div>
+    </div>
+</aside>
